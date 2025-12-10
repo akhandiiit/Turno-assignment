@@ -1,0 +1,118 @@
+{
+  "info": {
+    "_postman_id": "a054c2ac-23f4-413a-baa2-12fa2162f114",
+    "name": "Turno Backend API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "turno-backend"
+  },
+  "item": [
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Get All Vehicles",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/vehicles"
+          }
+        },
+        {
+          "name": "Get Vehicle By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/vehicles/1"
+          }
+        },
+        {
+          "name": "Add Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"brand\": \"Tata\",\n    \"name\": \"Safari\",\n    \"price\": 2100000,\n    \"fuel\": \"Diesel\",\n    \"image\": \"https://example.com/car.jpg\",\n    \"description\": \"Flagship Tata SUV\"\n}"
+            },
+            "url": "http://localhost:5000/api/vehicles"
+          }
+        },
+        {
+          "name": "Vehicle Summary",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/vehicles/summary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "item": [
+        {
+          "name": "Get Bookmarks",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/bookmarks"
+          }
+        },
+        {
+          "name": "Add Bookmark",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vehicleId\": 1\n}"
+            },
+            "url": "http://localhost:5000/api/bookmarks"
+          }
+        },
+        {
+          "name": "Remove Bookmark",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5000/api/bookmarks/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Get Bookings",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/bookings"
+          }
+        },
+        {
+          "name": "Add Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vehicleId\": 1,\n    \"customerName\": \"John Doe\",\n    \"phone\": \"9876543210\"\n}"
+            },
+            "url": "http://localhost:5000/api/bookings"
+          }
+        }
+      ]
+    }
+  ]
+}
