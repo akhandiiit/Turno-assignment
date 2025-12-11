@@ -13,12 +13,12 @@ export const api = {
   getVehicleSummary: () => fetch(`${BASE}/vehicles/summary`).then(r => r.json()),
 
 
-  addBookmark: vId =>
-    fetch(`${BASE}/bookmarks`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json"},
-      body: JSON.stringify({ vehicleId: vId }),
-    }),
+addBookmark: vId =>
+  fetch(`${BASE}/bookmarks`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json"},
+    body: JSON.stringify({ vehicleId: vId }),
+  }).then(r => r.json()),
 
   getBookmarks: () => fetch(`${BASE}/bookmarks`).then(r => r.json()),
   removeBookmark: id => fetch(`${BASE}/bookmarks/${id}`, { method: "DELETE" }),

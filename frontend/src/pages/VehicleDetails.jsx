@@ -22,7 +22,7 @@ export default function VehicleDetails() {
   if (!vehicle)
     return <p className="text-center mt-10 text-gray-500 text-lg">Loading...</p>;
 
-  // HANDLE FORM SUBMIT
+  // HANDLE BOOKING FORM SUBMISSION
   const submitBooking = async (e) => {
     e.preventDefault();
 
@@ -34,12 +34,14 @@ export default function VehicleDetails() {
 
     alert("Booking Successful!");
 
-    // Reset form
     setCustomerName("");
     setPhone("");
     setShowForm(false);
   };
-
+const handleAddToWishlist = async () => {
+  const res = await api.addBookmark(vehicle.id);
+  alert(res.message);
+};
   return (
     <div className="mx-auto p-4">
 
@@ -57,24 +59,23 @@ export default function VehicleDetails() {
           <h1 className="text-5xl font-bold tracking-wide drop-shadow-xl">
             {vehicle.brand} {vehicle.name}
           </h1>
+
+          {/* Fuel + Price */}
           <div className="flex gap-2 mt-4">
-          <span className="px-3 py-1 text-xs rounded-full bg-blue-700 text-white font-semibold">
-            {vehicle.fuel}
-          </span>
+            <span className="px-3 py-1 text-xs rounded-full bg-blue-700 text-white font-semibold">
+              {vehicle.fuel}
+            </span>
 
-          <span className="px-3 py-1 text-xs rounded-full bg-green-700 text-white font-semibold">
-            ₹ {vehicle.price.toLocaleString()}
-          </span>
-        </div>
-
+            <span className="px-3 py-1 text-xs rounded-full bg-green-700 text-white font-semibold">
+              ₹ {vehicle.price.toLocaleString()}
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* ======= Unified Card ======= */}
+      {/* ======= Unified Details Card ======= */}
       <div className="mt-5 bg-white/90 backdrop-blur-xl shadow-lg rounded-xl p-6 border border-gray-100">
 
-        {/* Tags */}
-        
         {/* Overview */}
         <h2 className="text-xl font-bold text-gray-800 mb-1">Overview</h2>
         <p className="text-gray-700 text-base leading-relaxed mb-4">
@@ -113,7 +114,7 @@ export default function VehicleDetails() {
         <div className="flex gap-4 mt-3">
 
           <button
-            onClick={() => api.addBookmark(vehicle.id)}
+            onClick={handleAddToWishlist}
             className="
               flex-1 px-5 py-2 rounded-lg bg-yellow-500 hover:bg-yellow-600 
               text-white font-semibold shadow hover:shadow-lg 
@@ -136,7 +137,7 @@ export default function VehicleDetails() {
 
         </div>
 
-        {/* ======= BOOKING FORM (Visible Only When Clicked) ======= */}
+        {/* ======= BOOKING FORM ======= */}
         {showForm && (
           <form
             onSubmit={submitBooking}
